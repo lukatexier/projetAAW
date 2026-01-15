@@ -1,6 +1,11 @@
 # Node modules (tous les sous-dossiers)
 **/node_modules/
 
+**/*.env
+**/*.env_test
+**/credentials.json
+
+
 # Logs
 **/*.log
 
