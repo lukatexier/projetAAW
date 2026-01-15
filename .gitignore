@@ -1,0 +1,17 @@
+# Node modules (tous les sous-dossiers)
+**/node_modules/
+
+# Logs
+**/*.log
+
+# Environnements
+**/.env
+**/.env.local
+
+# Builds
+**/dist/
+**/build/
+
+# Systèmes
+.DS_Store
+Thumbs.db
