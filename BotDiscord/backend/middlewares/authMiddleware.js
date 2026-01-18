@@ -1,35 +1,43 @@
-const db = require('../sqlite/db');
+const sqlite3 = require("sqlite3").verbose();
 
-function authMiddleware(req, res, next) {
-    const authHeader = req.headers.authorization;
+// Middleware d'authentification
+async function authMiddleware(req, res, next) {
 
-    if (!authHeader) {
-        return res.status(401).json({ error: "Token manquant" });
-    }
+const token = req.cookies.auth;
+    if (!token) return res.status(401).json({ error: "Non authentifié" });
 
-    const token = authHeader.split(" ")[1];
+    const db = new sqlite3.Database("./database.db");
 
     db.get(
-        `SELECT * FROM personne WHERE token = ? AND token_expiration > ?`,
-        [token, new Date().toISOString()],
+        `SELECT * FROM personne WHERE token = ?`,
+        [token],
         (err, row) => {
-            if (err) return res.status(500).json({ error: "Erreur base de données" });
-            if (!row) return res.status(403).json({ error: "Token invalide ou expiré" });
+            if (err) return res.status(500).json({ error: "Erreur serveur" });
 
-            req.user = row;
-            next();
+            if (!row) {
+                return res.status(401).json({ error: "Token invalide" });
+            }
+
+            if (row.token_expiration && new Date(row.token_expiration) < new Date()) {
+                return res.status(401).json({ error: "Token expiré" });
+            }
+
+            req.user = {
+                discord_id: row.discord_id,
+                username: row.username,
+                is_admin: false
+            };
+
+            db.get(
+                `SELECT * FROM admin WHERE discord_id = ?`,
+                [row.discord_id],
+                (err, adminRow) => {
+                    if (adminRow) req.user.is_admin = true;
+                    next();
+                }
+            );
         }
     );
 }
 
-function adminMiddleware(req, res, next) {
-    if (req.user.is_admin !== 1) {
-        return res.status(403).json({ error: "Accès réservé aux administrateurs" });
-    }
-    next();
-}
-
-
-
-
-module.exports = { authMiddleware, adminMiddleware };
+module.exports = authMiddleware;  

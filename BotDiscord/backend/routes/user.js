@@ -1,12 +1,15 @@
 const express = require('express');
 const router = express.Router();
-const {authMiddleware, adminMiddleware } = require('../middlewares/authMiddleware');
+const authMiddleware = require('../middlewares/authMiddleware');
+const checkAdmin = require('../middlewares/checkAdmin');
 
-router.get('/me', authMiddleware, (req, res) => {
+
+// Route pour obtenir les informations de l'utilisateur connecté
+router.get('/me', authMiddleware, checkAdmin, (req, res) => {
     res.json({
         discord_id: req.user.discord_id,
         username: req.user.username,
-        is_admin: req.user.is_admin
+        is_admin: req.isAdmin
     });
 });
 

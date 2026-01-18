@@ -1,6 +1,9 @@
 const express = require('express');
 const router = express.Router();
 const spreadsheetController = require('../controller/spreadsheetController');
+const checkAdmin = require("../middlewares/checkAdmin");
+const authMiddleware = require('../middlewares/authMiddleware');
+const checkPermission = require('../middlewares/checkPermission');
 
 // Récupérer la liste des étudiants
 router.get('/etudiants', spreadsheetController.getUsers);
@@ -12,6 +15,6 @@ router.get('/etudiants/:id', spreadsheetController.getEDT);
 router.get('/edt', spreadsheetController.getAllEDT);
 
 // Modifier un cours d'un étudiant
-router.post('/etudiants/:id', spreadsheetController.setCours);
+router.post('/etudiants/:id', authMiddleware, checkAdmin, checkPermission, spreadsheetController.setCours);
 
 module.exports = router;

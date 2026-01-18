@@ -1,15 +1,21 @@
 const { REST, Routes, SlashCommandBuilder, Client, GatewayIntentBits } = require('discord.js');
 const {config} = require("./config");
 const {lireEDT, setCours} = require("./spreadsheet/spreadsheetService");
+// Construct and prepare an instance of the REST module
+// for interacting with the Discord API
+
 const commands = [
+  // Ping command
   new SlashCommandBuilder()
-    .setName('ping')
+    .setName('hmt_ping')
     .setDescription('Renvoie Pong!'),
+  // Emploi du temps command
   new SlashCommandBuilder()
-    .setName('edt')
+    .setName('hmt_edt')
     .setDescription('mon edt'),
+  // Effacer un créneau command
   new SlashCommandBuilder()
-    .setName('effacer')
+    .setName('hmt_effacer')
     .setDescription('Efface un créneau dans l\'emploi du temps')
     .addIntegerOption(option=>
       option
@@ -44,8 +50,9 @@ const commands = [
         {name:'17h',value:17}
       )
     ),
+  // Enregistrer un créneau command
   new SlashCommandBuilder()
-    .setName('enregitre')
+    .setName('hmt_enregitre')
     .setDescription("Enregistre une valeur dans l'emploi du temps")
     .addIntegerOption(option=>
       option
@@ -88,46 +95,43 @@ const commands = [
     )
 ].map(command => command.toJSON());
 
+// Déploiement des slash commands
 const rest = new REST({ version: '10' }).setToken(config.TOKEN);
 
 (async () => {
   try {
-    console.log('⏳ Déploiement des slash commands...');
-  /*  await rest.put(
-      Routes.applicationGuildCommands(
-        config.CLIENT_ID,
-        config.GUILD_ID
-      ),
-      { body: commands }
-    );*/
+    console.log('Déploiement des slash commands...');
+
       await rest.put(
       Routes.applicationCommands(config.CLIENT_ID),
       { body: commands }
     );
 
-    console.log('✅ Slash commands déployées');
+    console.log('Slash commands déployées');
   } catch (error) {
     console.error(error);
   }
 })();
 
-
+// Création du client Discord
 const client = new Client({
   intents: [GatewayIntentBits.Guilds]
 });
 
+// Événement déclenché lorsque le bot est prêt
 client.once('clientReady', () => {
-  console.log(`🤖 Connecté en tant que ${client.user.tag}`);
+  console.log(` Connecté en tant que ${client.user.tag}`);
 });
 
+// Gestion des interactions
 client.on('interactionCreate', async interaction => {
   if (!interaction.isChatInputCommand()) return;
 
-  if (interaction.commandName === 'ping') {
+  if (interaction.commandName === 'hmt_ping') {
     console.log(interaction.user.id);
-    await interaction.reply(`🏓 Pong ! ${interaction.user.id}`);
+    await interaction.reply(`Pong ! ${interaction.user.id}`);
   }
-  if (interaction.commandName === 'edt') {
+  if (interaction.commandName === 'hmt_edt') {
    var edt = await lireEDT(interaction.user.id);
     console.log("edt",edt);
     var days = ['Lundi','Mardi','Mercredi','Jeudi','Vendredi'];
@@ -145,13 +149,13 @@ client.on('interactionCreate', async interaction => {
 
     await interaction.reply(response);
   }
-  if (interaction.commandName === 'enregitre') {
+  if (interaction.commandName === 'hmt_enregitre') {
     
     await setCours(interaction.user.id, interaction.options.getInteger('jour'), interaction.options.getInteger('heure'), interaction.options.getString('matière'));
     await interaction.reply(`enregistrement terminé`);
   }
 
-  if (interaction.commandName === 'effacer') {
+  if (interaction.commandName === 'hmt_effacer') {
     
     await setCours(interaction.user.id, interaction.options.getInteger('jour'), interaction.options.getInteger('heure'), '');
     await interaction.reply(`créneau effacé`);

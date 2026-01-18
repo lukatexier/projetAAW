@@ -4,6 +4,9 @@ import Navbar from './components/navbar';
 import Home from './pages/home';
 import Etudiants from './pages/etudiants';
 import Edt from './pages/edt';
+import Modifier from './pages/modifier';
+import ProtectedRoute from './components/protectedRoute';
+
 
 
 function App() {
@@ -14,6 +17,7 @@ function App() {
         <Route path="/" element={<Home />} />
         <Route path="/etudiants" element={<Etudiants />} />
         <Route path="/edt/:id" element={<Edt />} />
+        <Route path="/modifier/:id" element={ <ProtectedRoute><Modifier /></ProtectedRoute>}/>
       </Routes>
     </Router>
   );

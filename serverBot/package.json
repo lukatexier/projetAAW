@@ -11,6 +11,7 @@
   "description": "",
   "dependencies": {
     "discord.js": "^14.25.1",
+    "googleapi": "^1.0.2",
     "googleapis": "^170.0.0"
   }
 }

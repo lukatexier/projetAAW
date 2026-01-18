@@ -1,17 +1,37 @@
 import React, { useEffect, useState } from 'react';
-import { useParams } from 'react-router-dom'; // pour récupérer l'id de l'URL
-import { fetchEDT } from '../services/api'; // méthode pour récupérer l'EDT
+import { useParams, useNavigate } from 'react-router-dom';
+import { fetchEDT, fetchStudents } from '../services/api';
+import "../styles/edt.css";
 
+// Composant de l'emploi du temps
 function Edt() {
-  const { id } = useParams(); // id de l'étudiant depuis l'URL
+  const { id } = useParams();
+  const navigate = useNavigate();
+
   const [edt, setEdt] = useState([]);
+  const [lastUpdate, setLastUpdate] = useState(null);
+  const [students, setStudents] = useState([]);
   const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const loadStudents = async () => {
+      try {
+        const data = await fetchStudents();
+        setStudents(data);
+      } catch (err) {
+        console.error("Erreur chargement étudiants :", err);
+      }
+    };
+
+    loadStudents();
+  }, []);
 
   useEffect(() => {
     const loadEdt = async () => {
       try {
-        const data = await fetchEDT(id);
-        setEdt(data);
+        const { edt, lastUpdate } = await fetchEDT(id);
+        setEdt(edt);
+        setLastUpdate(lastUpdate);
       } catch (error) {
         console.error(error);
       } finally {
@@ -25,9 +45,31 @@ function Edt() {
   if (loading) return <p>Chargement...</p>;
 
   return (
-    <div>
-      <h2>Emploi du temps de l'étudiant {id}</h2>
-      <table border="1">
+    <div className="edt-container">
+      <h2 className="edt-title">Emploi du temps de l'étudiant {id}</h2>
+
+      <div className="edt-select-container">
+        <label>Choisir un étudiant :</label>
+        <select
+          className="edt-select"
+          value={id}
+          onChange={(e) => navigate(`/edt/${e.target.value}`)}
+        >
+          {students.map((s) => (
+            <option key={s.id} value={s.id}>
+              {s.name}
+            </option>
+          ))}
+        </select>
+      </div>
+
+      {lastUpdate && (
+        <p className="edt-last-update">
+          Dernière mise à jour : {lastUpdate}
+        </p>
+      )}
+
+      <table className="edt-table">
         <thead>
           <tr>
             <th>Heure</th>

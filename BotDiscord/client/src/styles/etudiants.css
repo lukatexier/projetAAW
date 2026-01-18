@@ -1,0 +1,37 @@
+.etudiants-container {
+  padding: 30px;
+}
+
+.etudiants-title {
+  font-size: 26px;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+.etudiants-search {
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid #cbd5e1;
+  margin-bottom: 15px;
+  font-size: 15px;
+}
+
+.etudiants-list {
+  list-style: none;
+  padding: 0;
+}
+
+.etudiants-item {
+  margin-bottom: 10px;
+  font-size: 16px;
+}
+
+/* 🔥 Bouton Déconnecter — même style que ton inline */
+.etudiants-deconnecter {
+  background: none;
+  border: none;
+  color: red;
+  cursor: pointer;
+  font-weight: bold;
+  font-family: inherit; /* 👈 garde EXACTEMENT la même police */
+}

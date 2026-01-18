@@ -1,0 +1,64 @@
+.edt-container {
+  padding: 30px;
+}
+
+.edt-title {
+  font-size: 26px;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+.edt-select-container {
+  margin-bottom: 20px;
+}
+
+.edt-select-container label {
+  font-weight: 500;
+  margin-right: 10px;
+}
+
+.edt-select {
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  font-size: 15px;
+}
+
+.edt-last-update {
+  margin-bottom: 15px;
+  font-style: italic;
+  color: #64748b;
+}
+
+/* Tableau moderne */
+.edt-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+  background: rgba(30, 41, 59, 0.05);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.edt-table th {
+  background: rgba(30, 41, 59, 0.15);
+  padding: 12px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.edt-table td {
+  padding: 10px;
+  text-align: center;
+  border-top: 1px solid rgba(30, 41, 59, 0.1);
+}
+
+.edt-table tr:nth-child(even) {
+  background: rgba(30, 41, 59, 0.03);
+}
+
+.edt-table tr:hover {
+  background: rgba(30, 41, 59, 0.08);
+  transition: 0.2s ease;
+}

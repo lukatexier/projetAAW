@@ -1,0 +1,30 @@
+.home-container {
+  padding: 40px;
+  text-align: center;
+}
+
+.home-title {
+  font-size: 28px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.home-subtitle {
+  font-size: 16px;
+  color: #94a3b8;
+  margin-bottom: 30px;
+}
+
+.home-user-info {
+  margin-top: 25px;
+  padding: 20px;
+  background: rgba(30, 41, 59, 0.08);
+  border-radius: 10px;
+  display: inline-block;
+  text-align: left;
+}
+
+.home-user-info p {
+  margin: 6px 0;
+  font-size: 16px;
+}

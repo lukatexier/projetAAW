@@ -1,5 +1,7 @@
 const spreadsheetService = require('../services/spreadsheetService');
 
+
+// Contrôleur pour gérer les requêtes liées aux feuilles de calcul
 const getUsers = async (req, res, next) => {
   try {
     const etudiants = await spreadsheetService.lireUser();
@@ -9,6 +11,7 @@ const getUsers = async (req, res, next) => {
   }
 };
 
+// Obtenir l'emploi du temps d'un utilisateur
 const getEDT = async (req, res, next) => {
   try {
     const id = req.params.id;
@@ -19,7 +22,9 @@ const getEDT = async (req, res, next) => {
   }
 };
 
+// Mettre à jour un cours dans l'emploi du temps
 const setCours = async (req, res, next) => {
+
   try {
     const { jour, heure, cours } = req.body;
     const id = req.params.id;
@@ -35,6 +40,7 @@ const setCours = async (req, res, next) => {
   }
 };
 
+// Obtenir tous les emplois du temps
 const getAllEDT = async (req, res) => {
   try {
     const allEDT = await spreadsheetService.getAllEDT();

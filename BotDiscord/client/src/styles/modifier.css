@@ -1,0 +1,114 @@
+.modifier-container {
+  padding: 30px;
+  margin-top: 80px; /* évite que le contenu passe sous la navbar */
+  display: flex;
+  gap: 40px;
+  align-items: flex-start;
+}
+
+/* --- Tableau (même style que EDT) --- */
+.modifier-table-container {
+  width: 700px;
+}
+
+.modifier-title {
+  font-size: 26px;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+.modifier-select-container {
+  margin-bottom: 20px;
+}
+
+.modifier-select {
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.modifier-last-update {
+  margin-bottom: 15px;
+  font-style: italic;
+  color: #64748b;
+}
+
+.modifier-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+  background: rgba(30, 41, 59, 0.05);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.modifier-table th {
+  background: rgba(30, 41, 59, 0.15);
+  padding: 12px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.modifier-table td {
+  padding: 10px;
+  text-align: center;
+  border-top: 1px solid rgba(30, 41, 59, 0.1);
+}
+
+.modifier-table tr:nth-child(even) {
+  background: rgba(30, 41, 59, 0.03);
+}
+
+.modifier-table tr:hover {
+  background: rgba(30, 41, 59, 0.08);
+  transition: 0.2s ease;
+}
+
+/* --- Formulaire --- */
+.modifier-form {
+  width: 260px;
+  padding: 20px;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.modifier-form-title {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.modifier-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #475569;
+}
+
+.modifier-input {
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid #cbd5e1;
+  font-size: 14px;
+}
+
+.modifier-button {
+  margin-top: 10px;
+  padding: 10px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.2s;
+}
+
+.modifier-button:hover {
+  background: #1d4ed8;
+}
